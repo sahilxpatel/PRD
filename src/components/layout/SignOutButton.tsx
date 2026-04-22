@@ -13,7 +13,7 @@ export function SignOutButton() {
     setLoading(true);
     try {
       await signOut();
-      router.refresh();
+      window.location.href = "/";
     } finally {
       setLoading(false);
     }

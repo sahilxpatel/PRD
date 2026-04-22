@@ -4,6 +4,20 @@
 
 ---
 
+### Test Account Credentials
+
+**Admin Account**
+
+- **Email:** `admin@demo.com`
+- **Password:** `demo1234`
+- **Role:** `admin` (Has an active monthly membership)
+
+**User Account**
+
+- **Email:** `user@demo.com`
+- **Password:** `demo1234`
+- **Role:** `user` (Has an active monthly membership)
+
 ## Table of Contents
 
 1. [Overview](#overview)
@@ -27,6 +41,7 @@
 ## Overview
 
 Horizon 45 lets golfers:
+
 - **Track** their last 5 round scores (auto-rotated, oldest dropped first)
 - **Enter** monthly algorithmic or random draws using those scores as lottery numbers
 - **Win** prize money distributed from a shared subscription pool
@@ -36,17 +51,17 @@ Horizon 45 lets golfers:
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 15 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 — dark glassmorphic theme |
-| Auth + DB | Supabase (PostgreSQL + Row Level Security) |
-| Payments | Stripe Subscriptions + Webhooks |
-| Email | Resend |
-| Animation | Framer Motion |
-| Validation | Zod |
-| Storage | Supabase Storage (winner proof uploads) |
+| Layer      | Technology                                 |
+| ---------- | ------------------------------------------ |
+| Framework  | Next.js 15 (App Router)                    |
+| Language   | TypeScript                                 |
+| Styling    | Tailwind CSS v4 — dark glassmorphic theme  |
+| Auth + DB  | Supabase (PostgreSQL + Row Level Security) |
+| Payments   | Stripe Subscriptions + Webhooks            |
+| Email      | Resend                                     |
+| Animation  | Framer Motion                              |
+| Validation | Zod                                        |
+| Storage    | Supabase Storage (winner proof uploads)    |
 
 ---
 
@@ -309,16 +324,16 @@ src/
 
 ### Tables
 
-| Table | Purpose |
-|---|---|
-| `users` | Mirrors `auth.users`; stores role and `stripe_customer_id` |
-| `subscriptions` | Stripe subscription records per user |
-| `scores` | Up to 5 score entries per user; auto-purged by trigger |
-| `draws` | Monthly draw records with numbers, type, and status |
-| `draw_results` | Per-user match results for each draw |
-| `winners` | Users who matched ≥ 3 numbers; proof upload + approval status |
-| `charities` | Platform-curated charity list |
-| `user_charity` | User → charity preference + contribution percentage |
+| Table           | Purpose                                                       |
+| --------------- | ------------------------------------------------------------- |
+| `users`         | Mirrors `auth.users`; stores role and `stripe_customer_id`    |
+| `subscriptions` | Stripe subscription records per user                          |
+| `scores`        | Up to 5 score entries per user; auto-purged by trigger        |
+| `draws`         | Monthly draw records with numbers, type, and status           |
+| `draw_results`  | Per-user match results for each draw                          |
+| `winners`       | Users who matched ≥ 3 numbers; proof upload + approval status |
+| `charities`     | Platform-curated charity list                                 |
+| `user_charity`  | User → charity preference + contribution percentage           |
 
 ### Key Constraints
 
@@ -342,27 +357,27 @@ All tables have RLS enabled. Key policies:
 
 ### Stripe
 
-| Method | Endpoint | Description |
-|---|---|---|
+| Method | Endpoint                              | Description                                                  |
+| ------ | ------------------------------------- | ------------------------------------------------------------ |
 | `POST` | `/api/stripe/create-checkout-session` | Creates a Stripe Checkout Session for monthly or yearly plan |
-| `POST` | `/api/stripe/portal` | Opens a Stripe Billing Portal session for the current user |
-| `POST` | `/api/stripe/webhook` | Receives Stripe events; updates subscriptions, sends emails |
+| `POST` | `/api/stripe/portal`                  | Opens a Stripe Billing Portal session for the current user   |
+| `POST` | `/api/stripe/webhook`                 | Receives Stripe events; updates subscriptions, sends emails  |
 
 ### Admin (requires admin role in DB)
 
-| Method | Endpoint | Description |
-|---|---|---|
+| Method | Endpoint               | Description                                                  |
+| ------ | ---------------------- | ------------------------------------------------------------ |
 | `POST` | `/api/admin/draws/run` | Runs a draw (random or algorithmic), optionally publishes it |
-| `GET` | `/api/admin/winners` | Lists all pending winners with draw and user metadata |
-| `POST` | `/api/admin/winners` | Approves or rejects a winner by ID |
-| `GET` | `/api/admin/charities` | Lists all charities |
-| `POST` | `/api/admin/charities` | Upserts a charity record |
+| `GET`  | `/api/admin/winners`   | Lists all pending winners with draw and user metadata        |
+| `POST` | `/api/admin/winners`   | Approves or rejects a winner by ID                           |
+| `GET`  | `/api/admin/charities` | Lists all charities                                          |
+| `POST` | `/api/admin/charities` | Upserts a charity record                                     |
 
 ### Public
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/impact` | Returns aggregate community impact (`totalImpactCents`) from active subscriptions |
+| Method | Endpoint      | Description                                                                       |
+| ------ | ------------- | --------------------------------------------------------------------------------- |
+| `GET`  | `/api/impact` | Returns aggregate community impact (`totalImpactCents`) from active subscriptions |
 
 ---
 
@@ -440,11 +455,11 @@ Then navigate to `http://localhost:3000/admin` to access the Control Room.
 
 ### Webhook Events Handled
 
-| Event | Action |
-|---|---|
-| `checkout.session.completed` | Activate subscription, save customer ID, send welcome email |
-| `customer.subscription.updated` | Update plan, renewal date, status |
-| `customer.subscription.deleted` | Mark subscription as cancelled |
+| Event                           | Action                                                      |
+| ------------------------------- | ----------------------------------------------------------- |
+| `checkout.session.completed`    | Activate subscription, save customer ID, send welcome email |
+| `customer.subscription.updated` | Update plan, renewal date, status                           |
+| `customer.subscription.deleted` | Mark subscription as cancelled                              |
 
 ### Billing Portal
 

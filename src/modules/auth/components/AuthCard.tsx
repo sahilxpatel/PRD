@@ -43,8 +43,7 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
       if (mode === "login") {
         await signInWithPassword(email, password);
         setSuccess("Welcome back.");
-        router.refresh();
-        router.push("/dashboard");
+        window.location.href = "/dashboard";
       } else {
         await signUpWithPassword({
           email,
