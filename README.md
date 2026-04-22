@@ -4,6 +4,10 @@
 
 ---
 
+User Dashboard URL: https://prd-flax.vercel.app/dashboard
+
+Admin Dashboard URL: https://prd-flax.vercel.app/admin
+
 ### Test Account Credentials
 
 **Admin Account**
